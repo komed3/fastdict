@@ -28,18 +28,18 @@ const dict = new Dict();
 const key = dict.key( [ 'user', '123' ] );
 
 if ( key ) {
-	// store data
-	dict.set( key, { name: 'Max', role: 'admin' } );
+  // store data
+  dict.set( key, { name: 'Max', role: 'admin' } );
 
-	// retrieve data
-	const user = dict.get( key );
-	console.log( user ); // { name: 'Max', role: 'admin' }
+  // retrieve data
+  const user = dict.get( key );
+  console.log( user ); // { name: 'Max', role: 'admin' }
 
-	// check existence
-	console.log( dict.has( key ) ); // true
+  // check existence
+  console.log( dict.has( key ) ); // true
 
-	// delete entry
-	dict.delete( key );
+  // delete entry
+  dict.delete( key );
 }
 ```
 
@@ -96,8 +96,8 @@ Pass a custom hash function that implements the `HashFn` signature:
 
 ```ts
 const myHash = ( str: string, seed?: number ) : number => {
-	// your implementation
-	return someNumericHash;
+  // your implementation
+  return someNumericHash;
 };
 
 const dict = new Dict( { hash: myHash } );
@@ -109,11 +109,11 @@ You can extend the `Dict` class to implement your own key generation logic by ov
 
 ```ts
 class MyDict extends Dict {
-	protected override keygen ( strs: string[], pfx?: string, sfx?: string ) : string | false {
-		// custom logic before or after default hashing
-		const baseKey = super.keygen( strs, pfx, sfx );
-		return baseKey ? `v1_${baseKey}` : false;
-	}
+  protected override keygen ( strs: string[], pfx?: string, sfx?: string ) : string | false {
+    // custom logic before or after default hashing
+    const baseKey = super.keygen( strs, pfx, sfx );
+    return baseKey ? `v1_${baseKey}` : false;
+  }
 }
 ```
 
